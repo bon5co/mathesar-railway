@@ -7,7 +7,11 @@
 Railway wrapper image for [Mathesar](https://mathesar.org) — the open-source web UI for
 your own PostgreSQL database (spreadsheet-style table editing, relationships, permissions).
 
-Published image: `ghcr.io/bon5co/mathesar-railway:0.12.0`
+Published image: `ghcr.io/bon5co/mathesar-railway:0.12`, a rolling tag. A scheduled build
+(Mondays 03:00 UTC, and on every push to `main`) resolves the newest `0.12.z` Mathesar
+release, passes it to the Dockerfile as `MATHESAR_VERSION`, and publishes the result as
+`:0.12` and `:latest`. Mathesar is a 0.x project, where the minor version is the breaking
+line, so the tag follows `0.12` and never crosses to `0.13` on its own.
 
 ## What this wrapper changes
 
@@ -36,6 +40,7 @@ Published image: `ghcr.io/bon5co/mathesar-railway:0.12.0`
 | `MATHESAR_ADMIN_USERNAME` | no | defaults to `admin` |
 | `MATHESAR_ADMIN_PASSWORD` | yes | boot fails if empty |
 | `SECRET_KEY` | yes | Django secret |
-| `POSTGRES_HOST` / `POSTGRES_PORT` / `POSTGRES_DB` / `POSTGRES_USER` / `POSTGRES_PASSWORD` | yes | internal database |
+| `POSTGRES_HOST` and the database credential | yes | internal database |
+| `POSTGRES_PORT` / `POSTGRES_USER` / `POSTGRES_DB` | no | default to `5432`, `postgres` and `postgres` in the image |
 | `MEDIA_ROOT` | no | defaults to `/data/media` |
 | `PORT` | no | injected by Railway |
